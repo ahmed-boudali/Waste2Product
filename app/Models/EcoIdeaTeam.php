@@ -28,6 +28,12 @@ class EcoIdeaTeam extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function application()
+    {
+        return $this->hasOne(EcoIdeaApplication::class, 'user_id', 'user_id')
+                    ->whereColumn('eco_idea_applications.eco_idea_id', 'eco_idea_teams.eco_idea_id');
+    }
 }
 
 
